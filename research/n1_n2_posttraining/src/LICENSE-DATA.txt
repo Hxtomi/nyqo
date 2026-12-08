@@ -1,0 +1,13 @@
+LicenseRef-Project-Authored-Internal-Use
+Version: 2026-12-03
+
+This pool is generated solely from the project-authored templates, integer
+algorithms and gold constructors in pool.py, under Daniel's authorization for
+internal Nyqo model training and evaluation. No third-party dataset examples,
+model answers or benchmark items are included in its training rows. These files
+are scoped to authorized internal research. This notice grants no public
+redistribution rights or new rights to the separately licensed base model.
+
+External scorer code retains its upstream Apache-2.0 notices and source pins.
+Programmatic provenance is not evidence of semantic independence or broad
+world-knowledge coverage. Release/publication would require a separate review.

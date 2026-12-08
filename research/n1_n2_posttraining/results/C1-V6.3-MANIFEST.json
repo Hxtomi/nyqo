@@ -1,0 +1,125 @@
+{
+  "schema": "nyqo-c1-v6.3-seed1-manifest-v1",
+  "phase": "C1-v6.3",
+  "option": "Option_1_v6_3_light_reg_lr6e5_wd080_betakl012",
+  "authorized_by": "project-owner",
+  "decision_id": "dec_0858f6582c249513",
+  "stage1_only": true,
+  "rlvr_authorized": false,
+  "cont_sft_authorized": false,
+  "c2_v6_3_c3_authorized": false,
+  "seed": 20261211,
+  "parent_pins": {
+    "v6_3_freeze_sha256": "acd0e8147e03780f77ac7ffe6854a0fce64825b445d79f9249456b613ccb62fe",
+    "v6_3_pool_manifest_sha256": "f92424462f90cbd829a8a20689a69e521ac9a896104bab387dd39684feae70a5",
+    "dev_benchmarks_sha256": "1d36035248393aa063eaf166f0d3b33881bf1d5897668c1a0940b0ed488476d3",
+    "b0_repo": "LiquidAI/LFM2.5-350M",
+    "b0_revision": "9e6c6ccf47cd318696e137d381a7ded8fe4df09f",
+    "b0_weight_sha256": "1c9c77a4471a7f590f85240f74ed1fc26df7fbde88c3006724e2f93ca993ea4e"
+  },
+  "runtime": {
+    "gpu_class": "RTX4090-24GB",
+    "min_free_vram_gib": 22,
+    "reserved_vram_cap_gib": 18,
+    "causal_conv1d_version": "1.7.0",
+    "sdpa_cuda_mode": "deterministic_math_sdp",
+    "cublas_workspace_config": ":4096:8",
+    "vocab_stream_chunk": 8192
+  },
+  "lora": {
+    "rank": 8,
+    "alpha": 4,
+    "scale": 0.5,
+    "target_modules": 92,
+    "trainable_params_fp32": 2998272,
+    "target_delta_w_frob_range": [
+      1.5,
+      1.8
+    ]
+  },
+  "sft": {
+    "schedule_file": "pool/schedule.json",
+    "exposures": 51406,
+    "groups": 4247,
+    "token_budget": 256,
+    "target_tokens": 1024409,
+    "replay_share": 0.258102,
+    "if_prose_share": 0.04758,
+    "if_prose_bullets_freq_share_of_prose": 0.232864,
+    "code_share": 0.118743,
+    "code_fenced_multidomain_share_of_code": 0.61813,
+    "max_single_code_op_share_of_code": 0.200623,
+    "algo_arith_reasoning_share": 0.09178,
+    "tool_row_share": 0.592265,
+    "max_rows_per_replay_op": 1137,
+    "short_2tok_replay_row_share": 0.098802,
+    "short_3tok_replay_row_share": 0.130724,
+    "microbatch_size": 16,
+    "lr_peak": 6e-05,
+    "lr_min": 6e-06,
+    "warmup_steps": 40,
+    "cosine_min_ratio": 0.1,
+    "weight_decay": 0.8,
+    "beta_kl_b0": 0.12,
+    "grad_clip": 1.0,
+    "mid_step": 2123,
+    "p75_step": 3185,
+    "output_adapter": "C1-V6.3-SFT-adapter.pt",
+    "diagnostic_adapters": [
+      "C1-V6.3-SFT-adapter-mid.pt",
+      "C1-V6.3-SFT-adapter-75.pt"
+    ]
+  },
+  "stage2_admission_diagnostic": {
+    "fail_closed": true,
+    "diagnostic_only_no_stage2_run": true,
+    "dev_rows": 1120,
+    "legacy_v4_dev_rows": 720,
+    "variance_groups": 64,
+    "variance_rollouts_per_group": 4,
+    "variance_temperature": 0.7,
+    "variance_top_p": 0.95,
+    "thresholds": {
+      "schema_min": 0.95,
+      "call_success_min": 0.5,
+      "abstention_min": 0.9,
+      "false_call_max": 0.05,
+      "general_success_min": 0.5,
+      "varied_groups_fraction_min": 0.25
+    }
+  },
+  "eval": {
+    "exposed_dev_only": true,
+    "blind_bank_access": false,
+    "mbpp_policy": "GPU_GENERATION_ONLY_LOCAL_LAPTOP_BWRAP_VERIFICATION",
+    "arce_per_item_preds_pattern": "C1-V6.3-ARCE-PREDS-{tag}.jsonl",
+    "pool_dev_rows": 1120,
+    "pool_val_rows": 880,
+    "arc_easy_dev_rows": 1162,
+    "arc_batch_size": 8,
+    "ifeval_dev_rows": 279,
+    "mbpp_plus_dev_rows": 184,
+    "tool_call_dev_rows": 150
+  },
+  "stage4_export_parity": {
+    "thresholds_unchanged_from_v4": true,
+    "finish_and_flush_all_adapters": true,
+    "adapters": [
+      "sft_mid",
+      "sft_75",
+      "sft"
+    ],
+    "output_file": "C1-V6.3-EXPORT-PARITY.json"
+  },
+  "budget_and_limits": {
+    "hard_all_in_cap_usd": 0.6,
+    "early_spend_reserve_usd": 0.5,
+    "hourly_ceiling_usd": 0.6,
+    "vast_credit_floor_usd": 8.0,
+    "credit_plus_cap_min_usd": 8.6,
+    "prior_pilot_spent_usd": 3.456,
+    "work_stop_seconds": 3600,
+    "hard_wall_seconds": 4200,
+    "backup_watchdog_seconds": 4080
+  }
+}

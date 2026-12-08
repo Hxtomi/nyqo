@@ -1,0 +1,123 @@
+{
+  "schema": "nyqo-n1-n2-posttraining-campaign-summary-v1",
+  "updated_utc": "2026-12-08T10:31:49Z",
+  "base_model": {
+    "repo_id": "LiquidAI/LFM2.5-350M",
+    "revision": "9e6c6ccf47cd318696e137d381a7ded8fe4df09f",
+    "model_safetensors_sha256": "1c9c77a4471a7f590f85240f74ed1fc26df7fbde88c3006724e2f93ca993ea4e"
+  },
+  "exposed_dev_baselines": {
+    "B0_350M": {
+      "arc_e": "564/1162",
+      "mbpp_plus_bwrap": "45/184",
+      "ifeval_strict": "201/279",
+      "ifeval_loose": "206/279",
+      "tool_call_native": "114/150",
+      "tool_call_abst": "40/50"
+    },
+    "N1_497M_ref": {
+      "arc_e": "613/1162",
+      "mbpp_plus_bwrap": "43/184",
+      "ifeval_strict": "186/279",
+      "tool_call_native": "118/150",
+      "tool_call_abst": "37/50"
+    }
+  },
+  "runs": [
+    {
+      "code": "C1-v6.1",
+      "frozen_sha256": "3294bdd3dedf8526ade3291a05439661f51241becd249d0c62b4662894466345",
+      "pool_sha256": "1b3f4588aff3b200469b695522181eec71ff260448962405e5e6d69a744b27e7",
+      "sft_config": {
+        "lr_peak": 6e-05,
+        "lr_min": 6e-06,
+        "warmup_steps": 40,
+        "beta_kl_b0": 0.12,
+        "weight_decay": 0.0,
+        "lora_rank": 8,
+        "lora_alpha": 4
+      },
+      "metrics": {
+        "arc_e": "595/1162 (+31 vs B0)",
+        "mbpp_plus_bwrap": "41/184 (184/184 fenced)",
+        "ifeval_strict": "191/279",
+        "tool_call_native": "117/150 (43/50 abst)",
+        "pool_dev_call_schema": "91.94% / 97.08%",
+        "dev_ticket_quoted": "100.0%",
+        "dev_ticket_dispatch_pair": "75.0% schema / 50.0% call",
+        "pool_val_selection": "87/120 (17.5% ticket)",
+        "delta_w_frob": 1.9304,
+        "prose_bf16_kl_nll": "0.00613 / 0.03279",
+        "stage4_8_v4_gates": "PASS"
+      },
+      "verdict": "HOLD_C2_V6_1"
+    },
+    {
+      "code": "C1-v6.2",
+      "frozen_sha256": "f2e7056987912f8903bc2184357300e5113178322df15e5c46a97ca4e82ed70e",
+      "pool_sha256": "b308c0bfaa14bfab50c24309e89e74010eaa73641348b1e0075205f8a8b8cded",
+      "sft_config": {
+        "lr_peak": 3.5e-05,
+        "lr_min": 3.5e-06,
+        "warmup_steps": 213,
+        "beta_kl_b0": 0.2,
+        "weight_decay": 0.05,
+        "lora_rank": 8,
+        "lora_alpha": 4
+      },
+      "metrics": {
+        "arc_e": "581/1162 (+17 vs B0, p=0.0533)",
+        "mbpp_plus_bwrap": "38/184 (140/184 fenced, 25 wrong_name, 11 single_ret)",
+        "ifeval_strict": "183/279 (185 loose)",
+        "tool_call_native": "111/150 (44/50 abst)",
+        "pool_dev_call_schema": "75.56% / 96.11%",
+        "dev_ticket_quoted": "0.0%",
+        "dev_ticket_dispatch_pair": "68.75% schema / 37.5% call",
+        "pool_val_selection": "80/120 (0.0% ticket)",
+        "delta_w_frob": 1.5007,
+        "prose_bf16_kl_nll": "0.00411 / 0.04120",
+        "stage4_8_v4_gates": "PASS (mid/75%/final)"
+      },
+      "gates_passed": "0/7",
+      "verdict": "HOLD_C2_V6_2 (clean falsification of triple-regularization under-training)"
+    },
+    {
+      "code": "C1-v6.3",
+      "frozen_sha256": "acd0e8147e03780f77ac7ffe6854a0fce64825b445d79f9249456b613ccb62fe",
+      "pool_sha256": "f92424462f90cbd829a8a20689a69e521ac9a896104bab387dd39684feae70a5",
+      "sft_config": {
+        "lr_peak": 6e-05,
+        "lr_min": 6e-06,
+        "warmup_steps": 40,
+        "beta_kl_b0": 0.12,
+        "weight_decay": 0.8,
+        "lora_rank": 8,
+        "lora_alpha": 4
+      },
+      "metrics": {
+        "arc_e": "585/1162 (+21 vs B0, p=0.0220; vs v6.1 p=0.1325)",
+        "mbpp_plus_bwrap": "40/184 (45 base_pass, 184/184 fenced, 27 wrong_name, 17 single_ret)",
+        "ifeval_strict": "176/279 (180 loose, 270/279 EOS)",
+        "tool_call_native": "118/150 (44/50 abst) [PASS]",
+        "pool_dev_call_schema": "90.00% / 97.36% (STAGE2-ADMISSION PASS, 21/64 var)",
+        "dev_ticket_quoted": "67.5%",
+        "dev_ticket_dispatch_pair": "76.25% schema / 52.5% call",
+        "pool_val_selection": "119/120 (97.5% ticket, 100% schema/abst, 0% FC) [PASS]",
+        "delta_w_frob": {
+          "mid": 1.6383,
+          "p75": 1.7887,
+          "final": 1.8673
+        },
+        "prose_bf16_kl_nll": {
+          "mid": "0.00068 / 0.01111 [PASS]",
+          "p75": "0.00165 / 0.01809 [PASS]",
+          "final": "0.00196 / 0.02251"
+        },
+        "stage4_8_v4_gates": "PASS (mid/75%/final)"
+      },
+      "gates_passed": "2/7",
+      "verdict": "HOLD_C2_V6_3 (solved val/ticket:selection 97.5% & tool_call 118/150; isolated v6.2 pool as -15 IFEval regressor)"
+    }
+  ],
+  "blind_promotion_bank_accessed": false
+}
